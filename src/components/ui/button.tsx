@@ -27,7 +27,7 @@ export function Button({ variant = "primary", size = "md", loading, icon, disabl
       {...rest}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`inline-flex items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors duration-[var(--motion-fast)] disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${icon ? iconSizes[size] : sizes[size]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors duration-[var(--motion-fast)] disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${icon ? iconSizes[size] : sizes[size]} ${className}`}
     >
       {loading && <span aria-hidden className="size-4 animate-spin rounded-pill border-2 border-current border-t-transparent" />}
       {children}

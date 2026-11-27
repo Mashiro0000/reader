@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# desktop installer output
+/dist/
+# android build output
+/android/app/build/
+
+# build tools (Java 21, Gradle, electron-builder caches) and finished installers
+/.tools/
+/share/
+
+# Android voice engine library (downloaded by build-apps.ps1)
+/android/app/libs/*.aar
+
+# copied in by scripts/copy-runtime.mjs at build time
+/public/ort/
+/public/pdf/

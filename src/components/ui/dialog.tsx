@@ -14,7 +14,8 @@ export function DialogContent({ title, description, children }: { title: string;
     <D.Portal>
       <D.Overlay className="fixed inset-0 bg-overlay/50" />
       <D.Content
-        aria-describedby={description ? undefined : undefined}
+        // no description: tell Radix explicitly so it doesn't warn
+        {...(description ? {} : { "aria-describedby": undefined })}
         className="fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-lg bg-surface-raised p-6 shadow-pop md:inset-auto md:left-1/2 md:top-1/2 md:w-full md:max-w-md md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-lg"
       >
         <div className="mb-4 flex items-start justify-between gap-4">

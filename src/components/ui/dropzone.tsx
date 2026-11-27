@@ -6,7 +6,9 @@ import { Button } from "./button";
 export const ACCEPT = ".epub,.pdf,.txt,.html,.docx";
 
 /** Drag-and-drop is a convenience; the button always opens the file picker. */
-export function Dropzone({ onFile, progress, error }: { onFile: (f: File) => void; progress?: number; error?: string }) {
+export function Dropzone({ onFile, progress, error, accept = ACCEPT, hint = "or drop it here. ePub, PDF, TXT, HTML or Word, up to 500 pages." }: {
+  onFile: (f: File) => void; progress?: number; error?: string; accept?: string; hint?: string;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   return (
@@ -18,8 +20,8 @@ export function Dropzone({ onFile, progress, error }: { onFile: (f: File) => voi
     >
       <Upload aria-hidden className="size-6 text-muted" />
       <Button variant="secondary" onClick={() => input.current?.click()}>Choose a file</Button>
-      <p className="text-xs text-muted">or drop it here. ePub, PDF, TXT, HTML or Word, up to 500 pages.</p>
-      <input ref={input} type="file" accept={ACCEPT} hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
+      <p className="text-xs text-muted">{hint}</p>
+      <input ref={input} type="file" accept={accept} hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
       {progress !== undefined && (
         <label className="flex w-full flex-col gap-1 text-xs text-muted">
           Uploading… {Math.round(progress * 100)}%
